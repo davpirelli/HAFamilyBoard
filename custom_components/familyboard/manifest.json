@@ -1,0 +1,15 @@
+{
+  "domain": "familyboard",
+  "name": "FamilyBoard",
+  "after_dependencies": ["lovelace", "mobile_app", "notify", "person"],
+  "codeowners": ["@davpirelli"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/davpirelli/HAFamilyBoard",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/davpirelli/HAFamilyBoard/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.2"
+}

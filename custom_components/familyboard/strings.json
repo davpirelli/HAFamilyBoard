@@ -1,0 +1,371 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "FamilyBoard settings",
+        "data": {
+          "parents": "Parents",
+          "notify_persons": "Notify the phones of the people involved",
+          "notify_entities": "Additional notifications"
+        },
+        "data_description": {
+          "parents": "Only they can give and take stars. Each parent needs a Home Assistant user linked to their person.",
+          "notify_persons": "Uses the Companion app on each person's tracked devices.",
+          "notify_entities": "Entities that receive every reminder and alert."
+        }
+      }
+    },
+    "error": {
+      "persons_required": "Choose at least one person.",
+      "parent_without_user": "One of the parents has no linked Home Assistant user. Set it in Settings > People."
+    },
+    "create_entry": {
+      "default": "Setup complete. Reload the browser page, then add the FamilyBoard cards to your dashboard."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "FamilyBoard settings",
+        "menu_options": {
+          "general": "Parents and notifications",
+          "pin": "PIN for stars",
+          "voice": "Voice announcements"
+        }
+      },
+      "general": {
+        "title": "Parents and notifications",
+        "data": {
+          "parents": "Parents",
+          "notify_persons": "Notify the phones of the people involved",
+          "notify_entities": "Additional notifications"
+        },
+        "data_description": {
+          "parents": "Only they can give and take stars. Each parent needs a Home Assistant user linked to their person.",
+          "notify_persons": "Uses the Companion app on each person's tracked devices.",
+          "notify_entities": "Entities that receive every reminder and alert."
+        }
+      },
+      "pin": {
+        "title": "PIN for stars",
+        "description": "Useful on a shared tablet. When a PIN is set, anyone who knows it can change the stars; without a PIN only parents can.",
+        "data": {
+          "pin": "PIN"
+        },
+        "data_description": {
+          "pin": "4 to 8 digits. Leave empty to turn it off."
+        }
+      },
+      "voice": {
+        "title": "Voice announcements",
+        "data": {
+          "speakers": "Speakers",
+          "tts_engine": "Voice",
+          "announce_time": "Daily summary",
+          "announce_events": "Also announce reminders and rewards"
+        },
+        "data_description": {
+          "tts_engine": "Required for speakers, not for Assist satellites.",
+          "announce_time": "Optional. Reads today's remaining chores at this time."
+        }
+      }
+    },
+    "error": {
+      "persons_required": "Choose at least one person.",
+      "parent_without_user": "One of the parents has no linked Home Assistant user. Set it in Settings > People.",
+      "pin_format": "The PIN must have 4 to 8 digits.",
+      "tts_required": "Choose the voice to use on the speakers."
+    }
+  },
+  "config_subentries": {
+    "chore": {
+      "entry_type": "Chore",
+      "initiate_flow": {
+        "user": "Add chore",
+        "reconfigure": "Edit chore"
+      },
+      "step": {
+        "user": {
+          "title": "New chore",
+          "data": {
+            "name": "Name",
+            "icon": "Icon",
+            "weekdays": "Days of the week",
+            "team_1": "Team 1",
+            "team_2": "Team 2",
+            "team_3": "Team 3",
+            "team_4": "Team 4",
+            "rotation": "When the turn changes",
+            "rotation_weeks": "Weeks per turn",
+            "repeat_weeks": "Repeat every (weeks)",
+            "start_date": "Start date",
+            "reminder": "Reminder time"
+          },
+          "data_description": {
+            "team_1": "One or more people. This team goes first. If it is the only one, the chore is always theirs.",
+            "rotation_weeks": "Only used when the turn changes by week.",
+            "repeat_weeks": "1 = every week, 2 = every other week.",
+            "reminder": "Optional. Notifies whoever is on duty if the chore is not done yet."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit chore",
+          "data": {
+            "name": "Name",
+            "icon": "Icon",
+            "weekdays": "Days of the week",
+            "team_1": "Team 1",
+            "team_2": "Team 2",
+            "team_3": "Team 3",
+            "team_4": "Team 4",
+            "rotation": "When the turn changes",
+            "rotation_weeks": "Weeks per turn",
+            "repeat_weeks": "Repeat every (weeks)",
+            "start_date": "Start date",
+            "reminder": "Reminder time"
+          },
+          "data_description": {
+            "team_1": "One or more people. This team goes first. If it is the only one, the chore is always theirs.",
+            "rotation_weeks": "Only used when the turn changes by week.",
+            "repeat_weeks": "1 = every week, 2 = every other week.",
+            "reminder": "Optional. Notifies whoever is on duty if the chore is not done yet."
+          }
+        }
+      },
+      "error": {
+        "name_required": "Enter a name.",
+        "name_exists": "A chore with this name already exists.",
+        "weekdays_required": "Choose at least one day.",
+        "persons_required": "Choose at least one person."
+      },
+      "abort": {
+        "reconfigure_successful": "Changes saved."
+      }
+    },
+    "child": {
+      "entry_type": "Child",
+      "initiate_flow": {
+        "user": "Add child",
+        "reconfigure": "Edit child"
+      },
+      "step": {
+        "user": {
+          "title": "New child",
+          "data": {
+            "person": "Child",
+            "max_stars": "Stars to reach",
+            "reward": "Reward"
+          },
+          "data_description": {
+            "reward": "Optional, for example: ice cream."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit child",
+          "data": {
+            "person": "Child",
+            "max_stars": "Stars to reach",
+            "reward": "Reward"
+          },
+          "data_description": {
+            "reward": "Optional, for example: ice cream."
+          }
+        }
+      },
+      "error": {
+        "child_exists": "This child has already been added."
+      },
+      "abort": {
+        "reconfigure_successful": "Changes saved."
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    },
+    "rotation": {
+      "options": {
+        "each_time": "Every time",
+        "weeks": "After a number of weeks"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Today's chores"
+      },
+      "stars": {
+        "name": "Stars"
+      }
+    },
+    "calendar": {
+      "chores": {
+        "name": "Turns"
+      }
+    },
+    "event": {
+      "activity": {
+        "name": "Family activity",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "chore_completed": "Chore completed",
+              "chore_reopened": "Chore reopened",
+              "turn_swapped": "Turn swapped",
+              "star_added": "Star added",
+              "star_removed": "Star removed",
+              "reward_reached": "Reward reached",
+              "reward_redeemed": "Reward delivered"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "FamilyBoard is not loaded."
+    },
+    "chore_not_found": {
+      "message": "Chore \"{name}\" not found."
+    },
+    "chore_not_due": {
+      "message": "\"{name}\" is not due on {date}."
+    },
+    "no_other_team": {
+      "message": "\"{name}\" has a single team: specify the people."
+    },
+    "child_not_found": {
+      "message": "Child \"{name}\" not found."
+    },
+    "stars_full": {
+      "message": "Stars are already at the maximum."
+    },
+    "stars_empty": {
+      "message": "There are no stars to take away."
+    },
+    "reward_not_reached": {
+      "message": "The reward has not been reached yet."
+    },
+    "pin_required": {
+      "message": "A PIN is required: use the stars card."
+    },
+    "pin_invalid": {
+      "message": "Wrong PIN."
+    },
+    "pin_locked": {
+      "message": "Too many attempts. Try again in 5 minutes."
+    },
+    "voice_not_configured": {
+      "message": "Choose the speakers in the FamilyBoard settings first."
+    }
+  },
+  "services": {
+    "set_chore_done": {
+      "name": "Mark chore",
+      "description": "Marks a chore as done or reopens it.",
+      "fields": {
+        "chore": {
+          "name": "Chore",
+          "description": "Name of the chore."
+        },
+        "done": {
+          "name": "Done",
+          "description": "Turn off to reopen the chore."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Today if omitted."
+        }
+      }
+    },
+    "swap_turn": {
+      "name": "Swap turn",
+      "description": "Changes who is on duty for a single day.",
+      "fields": {
+        "chore": {
+          "name": "Chore",
+          "description": "Name of the chore."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Today if omitted."
+        },
+        "persons": {
+          "name": "People",
+          "description": "Moves to the next team if omitted."
+        },
+        "restore": {
+          "name": "Restore",
+          "description": "Goes back to the turn set by the rotation."
+        }
+      }
+    },
+    "add_star": {
+      "name": "Give stars",
+      "description": "Adds stars. Parents only.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "Name or person entity."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "Number of stars."
+        },
+        "reason": {
+          "name": "Reason",
+          "description": "Saved in the history."
+        }
+      }
+    },
+    "remove_star": {
+      "name": "Take stars away",
+      "description": "Removes stars. Parents only.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "Name or person entity."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "Number of stars."
+        },
+        "reason": {
+          "name": "Reason",
+          "description": "Saved in the history."
+        }
+      }
+    },
+    "redeem_reward": {
+      "name": "Reward delivered",
+      "description": "Resets the stars after the reward. Parents only.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "Name or person entity."
+        }
+      }
+    },
+    "announce": {
+      "name": "Announce",
+      "description": "Reads a message or today's chores aloud.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Reads today's remaining chores if omitted."
+        }
+      }
+    }
+  }
+}

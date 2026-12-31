@@ -1,0 +1,23 @@
+# Configurazione HA di test per FamilyBoard
+homeassistant:
+  language: it
+  country: IT
+  time_zone: Europe/Rome
+  unit_system: metric
+
+default_config:
+
+logger:
+  default: warning
+  logs:
+    custom_components.familyboard: debug
+
+# Famiglia di esempio. Il genitore è l'utente creato al primo accesso:
+# Home Assistant gli collega da solo una persona.
+person:
+  - id: mamma
+    name: Mamma
+  - id: emma
+    name: Emma
+  - id: luca
+    name: Luca

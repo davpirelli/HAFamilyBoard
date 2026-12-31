@@ -1,0 +1,4 @@
+# File runtime di Home Assistant: si traccia solo configuration.yaml
+*
+!.gitignore
+!configuration.yaml

@@ -1,0 +1,398 @@
+// Colori dal tema di Home Assistant: le card seguono tema chiaro e scuro
+$star: var(--familyboard-star-color, #f5a623);
+$done: var(--success-color, #43a047);
+$touch: 44px;
+
+.content {
+  padding: 16px;
+  color: var(--primary-text-color);
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+h2,
+h3 {
+  margin: 0;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.muted {
+  font-size: 0.85rem;
+  color: var(--secondary-text-color);
+}
+
+.empty {
+  margin: 8px 0;
+  color: var(--secondary-text-color);
+}
+
+.all-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+  color: $done;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 0;
+
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .name {
+    overflow-wrap: anywhere;
+  }
+
+  &.done {
+    .name {
+      text-decoration: line-through;
+      color: var(--secondary-text-color);
+    }
+
+    .avatars,
+    .chore-icon {
+      opacity: 0.5;
+    }
+
+    .check {
+      color: $done;
+    }
+  }
+}
+
+.chore-icon {
+  flex: none;
+  margin-right: 4px;
+  color: var(--primary-color);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--ha-card-background, var(--card-background-color, #fff));
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--primary-color);
+  color: var(--text-primary-color, #fff);
+  font-weight: 500;
+}
+
+.avatars {
+  display: flex;
+  flex: none;
+
+  .avatar + .avatar {
+    margin-left: -10px;
+  }
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  &.icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: $touch;
+    height: $touch;
+    padding: 0;
+    border-radius: 50%;
+
+    &:not(:disabled):hover {
+      background: var(--secondary-background-color);
+    }
+  }
+
+  &.text {
+    min-height: $touch;
+    padding: 0 16px;
+    border-radius: 22px;
+    background: var(--primary-color);
+    color: var(--text-primary-color, #fff);
+  }
+}
+
+.tomorrow {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider-color);
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+    font-size: 0.9rem;
+  }
+}
+
+.child + .child {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider-color);
+}
+
+.stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--disabled-text-color);
+
+  .full {
+    color: $star;
+  }
+}
+
+.reward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reached .full {
+    animation: pop 0.5s ease-out 2;
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.35) rotate(18deg);
+  }
+}
+
+// Pannelli in linea: cambio di persona e PIN
+.panel {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--secondary-background-color);
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: $touch;
+    padding: 0 12px;
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    background: var(--card-background-color);
+    color: inherit;
+    font: inherit;
+  }
+}
+
+.actions,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+.error {
+  margin: 0;
+  color: var(--error-color);
+}
+
+button.text.plain {
+  background: none;
+  color: var(--primary-color);
+}
+
+button[aria-disabled] {
+  opacity: 0.35;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: $touch;
+  padding: 2px 14px 2px 4px;
+  border: 2px solid var(--divider-color);
+  border-radius: 24px;
+
+  &[aria-pressed="true"] {
+    border-color: var(--primary-color);
+    background: var(--card-background-color);
+  }
+
+  &[aria-pressed="false"] .avatar {
+    opacity: 0.4;
+  }
+}
+
+.week-header {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+// Giorni da scorrere su schermi stretti, sette colonne quando la card è larga
+.content {
+  container-type: inline-size;
+}
+
+.week {
+  display: grid;
+  grid-auto-flow: column;
+  // Il giorno successivo resta in parte visibile e invita a scorrere
+  grid-auto-columns: min(78%, 240px);
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.day {
+  scroll-snap-align: center;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--divider-color);
+  border-radius: 12px;
+
+  h3::first-letter {
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 4px 0;
+  }
+
+  &.today {
+    border: 2px solid var(--primary-color);
+    padding: 7px;
+  }
+
+  &.past {
+    opacity: 0.6;
+  }
+}
+
+.week-chore {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: $touch;
+  padding: 6px 4px;
+  border-radius: 8px;
+  text-align: start;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background: var(--secondary-background-color);
+  }
+
+  ha-icon {
+    --mdc-icon-size: 20px;
+
+    flex: none;
+    color: var(--primary-color);
+  }
+
+  .main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .name,
+  .muted {
+    display: block;
+  }
+
+  &.done {
+    .name {
+      text-decoration: line-through;
+      color: var(--secondary-text-color);
+    }
+
+    ha-icon {
+      color: $done;
+    }
+  }
+}
+
+@container (min-width: 760px) {
+  .week {
+    grid-auto-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  .day {
+    padding: 8px 4px;
+  }
+
+  .day.today {
+    padding: 7px 3px;
+  }
+
+  .week-chore {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

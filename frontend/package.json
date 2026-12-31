@@ -1,0 +1,13 @@
+{
+  "name": "familyboard-cards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "watch": "vite build --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "vite": "^5.4.0"
+  }
+}

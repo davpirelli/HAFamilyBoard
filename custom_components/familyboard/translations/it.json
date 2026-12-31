@@ -1,0 +1,371 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Impostazioni di FamilyBoard",
+        "data": {
+          "parents": "Genitori",
+          "notify_persons": "Notifica sul telefono delle persone interessate",
+          "notify_entities": "Altre notifiche"
+        },
+        "data_description": {
+          "parents": "Solo loro possono dare e togliere stelline. Ogni genitore deve avere un utente Home Assistant collegato alla persona.",
+          "notify_persons": "Usa l'app Companion sui dispositivi tracciati di ogni persona.",
+          "notify_entities": "Entità che ricevono tutti i promemoria e gli avvisi."
+        }
+      }
+    },
+    "error": {
+      "persons_required": "Scegli almeno una persona.",
+      "parent_without_user": "Uno dei genitori non ha un utente Home Assistant collegato. Impostalo in Impostazioni > Persone."
+    },
+    "create_entry": {
+      "default": "Configurazione completata. Ricarica la pagina del browser, poi aggiungi le card FamilyBoard alla dashboard."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impostazioni di FamilyBoard",
+        "menu_options": {
+          "general": "Genitori e notifiche",
+          "pin": "PIN per le stelline",
+          "voice": "Annunci vocali"
+        }
+      },
+      "general": {
+        "title": "Genitori e notifiche",
+        "data": {
+          "parents": "Genitori",
+          "notify_persons": "Notifica sul telefono delle persone interessate",
+          "notify_entities": "Altre notifiche"
+        },
+        "data_description": {
+          "parents": "Solo loro possono dare e togliere stelline. Ogni genitore deve avere un utente Home Assistant collegato alla persona.",
+          "notify_persons": "Usa l'app Companion sui dispositivi tracciati di ogni persona.",
+          "notify_entities": "Entità che ricevono tutti i promemoria e gli avvisi."
+        }
+      },
+      "pin": {
+        "title": "PIN per le stelline",
+        "description": "Utile su un tablet condiviso. Con il PIN attivo, chiunque lo conosca può cambiare le stelline; senza PIN possono farlo solo i genitori.",
+        "data": {
+          "pin": "PIN"
+        },
+        "data_description": {
+          "pin": "Da 4 a 8 cifre. Lascia vuoto per disattivarlo."
+        }
+      },
+      "voice": {
+        "title": "Annunci vocali",
+        "data": {
+          "speakers": "Altoparlanti",
+          "tts_engine": "Voce",
+          "announce_time": "Riepilogo giornaliero",
+          "announce_events": "Annuncia anche promemoria e premi"
+        },
+        "data_description": {
+          "tts_engine": "Necessaria per gli altoparlanti, non per i satelliti Assist.",
+          "announce_time": "Facoltativo. A quest'ora legge i compiti di oggi ancora da fare."
+        }
+      }
+    },
+    "error": {
+      "persons_required": "Scegli almeno una persona.",
+      "parent_without_user": "Uno dei genitori non ha un utente Home Assistant collegato. Impostalo in Impostazioni > Persone.",
+      "pin_format": "Il PIN deve avere da 4 a 8 cifre.",
+      "tts_required": "Scegli la voce da usare sugli altoparlanti."
+    }
+  },
+  "config_subentries": {
+    "chore": {
+      "entry_type": "Attività",
+      "initiate_flow": {
+        "user": "Aggiungi attività",
+        "reconfigure": "Modifica attività"
+      },
+      "step": {
+        "user": {
+          "title": "Nuova attività",
+          "data": {
+            "name": "Nome",
+            "icon": "Icona",
+            "weekdays": "Giorni della settimana",
+            "team_1": "Squadra 1",
+            "team_2": "Squadra 2",
+            "team_3": "Squadra 3",
+            "team_4": "Squadra 4",
+            "rotation": "Quando cambia il turno",
+            "rotation_weeks": "Settimane per turno",
+            "repeat_weeks": "Ripeti ogni (settimane)",
+            "start_date": "Data d'inizio",
+            "reminder": "Orario promemoria"
+          },
+          "data_description": {
+            "team_1": "Una o più persone. Inizia questa squadra. Se è l'unica, il compito è sempre suo.",
+            "rotation_weeks": "Usato solo se il turno cambia a settimane.",
+            "repeat_weeks": "1 = tutte le settimane, 2 = una settimana sì e una no.",
+            "reminder": "Facoltativo. Avvisa chi è di turno se il compito non è ancora fatto."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifica attività",
+          "data": {
+            "name": "Nome",
+            "icon": "Icona",
+            "weekdays": "Giorni della settimana",
+            "team_1": "Squadra 1",
+            "team_2": "Squadra 2",
+            "team_3": "Squadra 3",
+            "team_4": "Squadra 4",
+            "rotation": "Quando cambia il turno",
+            "rotation_weeks": "Settimane per turno",
+            "repeat_weeks": "Ripeti ogni (settimane)",
+            "start_date": "Data d'inizio",
+            "reminder": "Orario promemoria"
+          },
+          "data_description": {
+            "team_1": "Una o più persone. Inizia questa squadra. Se è l'unica, il compito è sempre suo.",
+            "rotation_weeks": "Usato solo se il turno cambia a settimane.",
+            "repeat_weeks": "1 = tutte le settimane, 2 = una settimana sì e una no.",
+            "reminder": "Facoltativo. Avvisa chi è di turno se il compito non è ancora fatto."
+          }
+        }
+      },
+      "error": {
+        "name_required": "Inserisci un nome.",
+        "name_exists": "Esiste già un'attività con questo nome.",
+        "weekdays_required": "Scegli almeno un giorno.",
+        "persons_required": "Scegli almeno una persona."
+      },
+      "abort": {
+        "reconfigure_successful": "Modifiche salvate."
+      }
+    },
+    "child": {
+      "entry_type": "Bambino",
+      "initiate_flow": {
+        "user": "Aggiungi bambino",
+        "reconfigure": "Modifica bambino"
+      },
+      "step": {
+        "user": {
+          "title": "Nuovo bambino",
+          "data": {
+            "person": "Bambino",
+            "max_stars": "Stelline da raggiungere",
+            "reward": "Premio"
+          },
+          "data_description": {
+            "reward": "Facoltativo, ad esempio: gelato."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifica bambino",
+          "data": {
+            "person": "Bambino",
+            "max_stars": "Stelline da raggiungere",
+            "reward": "Premio"
+          },
+          "data_description": {
+            "reward": "Facoltativo, ad esempio: gelato."
+          }
+        }
+      },
+      "error": {
+        "child_exists": "Questo bambino è già presente."
+      },
+      "abort": {
+        "reconfigure_successful": "Modifiche salvate."
+      }
+    }
+  },
+  "selector": {
+    "weekdays": {
+      "options": {
+        "mon": "Lunedì",
+        "tue": "Martedì",
+        "wed": "Mercoledì",
+        "thu": "Giovedì",
+        "fri": "Venerdì",
+        "sat": "Sabato",
+        "sun": "Domenica"
+      }
+    },
+    "rotation": {
+      "options": {
+        "each_time": "Ogni volta",
+        "weeks": "Dopo un certo numero di settimane"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Compiti di oggi"
+      },
+      "stars": {
+        "name": "Stelline"
+      }
+    },
+    "calendar": {
+      "chores": {
+        "name": "Turni"
+      }
+    },
+    "event": {
+      "activity": {
+        "name": "Attività della famiglia",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "chore_completed": "Compito completato",
+              "chore_reopened": "Compito riaperto",
+              "turn_swapped": "Turno scambiato",
+              "star_added": "Stellina aggiunta",
+              "star_removed": "Stellina tolta",
+              "reward_reached": "Premio raggiunto",
+              "reward_redeemed": "Premio consegnato"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "FamilyBoard non è attivo."
+    },
+    "chore_not_found": {
+      "message": "Attività \"{name}\" non trovata."
+    },
+    "chore_not_due": {
+      "message": "\"{name}\" non è previsto il {date}."
+    },
+    "no_other_team": {
+      "message": "\"{name}\" ha una sola squadra: indica le persone."
+    },
+    "child_not_found": {
+      "message": "Bambino \"{name}\" non trovato."
+    },
+    "stars_full": {
+      "message": "Le stelline sono già al massimo."
+    },
+    "stars_empty": {
+      "message": "Non ci sono stelline da togliere."
+    },
+    "reward_not_reached": {
+      "message": "Il premio non è ancora stato raggiunto."
+    },
+    "pin_required": {
+      "message": "Serve il PIN: usa la card delle stelline."
+    },
+    "pin_invalid": {
+      "message": "PIN sbagliato."
+    },
+    "pin_locked": {
+      "message": "Troppi tentativi. Riprova tra 5 minuti."
+    },
+    "voice_not_configured": {
+      "message": "Scegli prima gli altoparlanti nelle impostazioni di FamilyBoard."
+    }
+  },
+  "services": {
+    "set_chore_done": {
+      "name": "Segna compito",
+      "description": "Segna un'attività come fatta o la riapre.",
+      "fields": {
+        "chore": {
+          "name": "Attività",
+          "description": "Nome dell'attività."
+        },
+        "done": {
+          "name": "Fatto",
+          "description": "Disattiva per riaprire l'attività."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Se omessa, oggi."
+        }
+      }
+    },
+    "swap_turn": {
+      "name": "Scambia turno",
+      "description": "Cambia chi è di turno per un solo giorno.",
+      "fields": {
+        "chore": {
+          "name": "Attività",
+          "description": "Nome dell'attività."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Se omessa, oggi."
+        },
+        "persons": {
+          "name": "Persone",
+          "description": "Se omesse, passa alla squadra successiva."
+        },
+        "restore": {
+          "name": "Ripristina",
+          "description": "Torna al turno previsto dalla rotazione."
+        }
+      }
+    },
+    "add_star": {
+      "name": "Dai stelline",
+      "description": "Aggiunge stelline. Solo per i genitori.",
+      "fields": {
+        "child": {
+          "name": "Bambino",
+          "description": "Nome o entità persona."
+        },
+        "amount": {
+          "name": "Quantità",
+          "description": "Numero di stelline."
+        },
+        "reason": {
+          "name": "Motivo",
+          "description": "Salvato nello storico."
+        }
+      }
+    },
+    "remove_star": {
+      "name": "Togli stelline",
+      "description": "Toglie stelline. Solo per i genitori.",
+      "fields": {
+        "child": {
+          "name": "Bambino",
+          "description": "Nome o entità persona."
+        },
+        "amount": {
+          "name": "Quantità",
+          "description": "Numero di stelline."
+        },
+        "reason": {
+          "name": "Motivo",
+          "description": "Salvato nello storico."
+        }
+      }
+    },
+    "redeem_reward": {
+      "name": "Premio consegnato",
+      "description": "Azzera le stelline dopo il premio. Solo per i genitori.",
+      "fields": {
+        "child": {
+          "name": "Bambino",
+          "description": "Nome o entità persona."
+        }
+      }
+    },
+    "announce": {
+      "name": "Annuncia",
+      "description": "Legge ad alta voce un messaggio o i compiti di oggi.",
+      "fields": {
+        "message": {
+          "name": "Messaggio",
+          "description": "Se omesso, legge i compiti di oggi ancora da fare."
+        }
+      }
+    }
+  }
+}
