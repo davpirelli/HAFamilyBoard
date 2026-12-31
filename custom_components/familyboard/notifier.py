@@ -58,8 +58,7 @@ class Notifier:
 
     @property
     def _t(self) -> dict[str, str]:
-        lang = (self.hass.config.language or "en").split("-")[0]
-        return MESSAGES.get(lang, MESSAGES["en"])
+        return MESSAGES.get(self.board.language, MESSAGES["en"])
 
     @callback
     def async_start(self) -> None:

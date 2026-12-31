@@ -8,6 +8,7 @@ from typing import Any
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.event import async_track_time_change
+from homeassistant.util import language as language_util
 
 from .board import Board
 from .const import (
@@ -52,8 +53,7 @@ class Announcer:
 
     @property
     def _t(self) -> dict[str, str]:
-        lang = (self.hass.config.language or "en").split("-")[0]
-        return TEXTS.get(lang, TEXTS["en"])
+        return TEXTS.get(self.board.language, TEXTS["en"])
 
     @callback
     def async_start(self) -> None:
@@ -104,10 +104,29 @@ class Announcer:
             )
         await self.async_say(message or self.summary())
 
+    def _voice_language(self) -> str | None:
+        """Lingua da chiedere alla voce, se quella predefinita non è la lingua dei testi."""
+        if "tts" not in self.hass.config.components:
+            return None
+        from homeassistant.components.tts import get_engine_instance
+
+        engine = get_engine_instance(self.hass, self._engine)
+        if engine is None:
+            return None
+        wanted = self.board.language
+        # La variante scelta dall'utente (es. it-CH) resta valida
+        if (engine.default_language or "").replace("_", "-").split("-")[0] == wanted:
+            return None
+        matches = language_util.matches(
+            wanted, engine.supported_languages or [], country=self.hass.config.country
+        )
+        return matches[0] if matches else None
+
     async def async_say(self, message: str) -> None:
         """Pronuncia il messaggio; un dispositivo guasto non blocca gli altri."""
         calls: list[tuple[str, str, dict[str, Any]]] = []
         if self._players and self._engine:
+            language = self._voice_language()
             calls.append(
                 (
                     "tts",
@@ -116,6 +135,7 @@ class Announcer:
                         "entity_id": self._engine,
                         "media_player_entity_id": self._players,
                         "message": message,
+                        **({"language": language} if language else {}),
                     },
                 )
             )

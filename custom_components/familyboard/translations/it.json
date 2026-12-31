@@ -6,12 +6,14 @@
         "data": {
           "parents": "Genitori",
           "notify_persons": "Notifica sul telefono delle persone interessate",
-          "notify_entities": "Altre notifiche"
+          "notify_entities": "Altre notifiche",
+          "message_language": "Lingua di notifiche e annunci"
         },
         "data_description": {
           "parents": "Solo loro possono dare e togliere stelline. Ogni genitore deve avere un utente Home Assistant collegato alla persona.",
           "notify_persons": "Usa l'app Companion sui dispositivi tracciati di ogni persona.",
-          "notify_entities": "Entità che ricevono tutti i promemoria e gli avvisi."
+          "notify_entities": "Entità che ricevono tutti i promemoria e gli avvisi.",
+          "message_language": "Automatica usa la lingua di sistema di Home Assistant, che può essere diversa da quella del tuo profilo."
         }
       }
     },
@@ -38,12 +40,14 @@
         "data": {
           "parents": "Genitori",
           "notify_persons": "Notifica sul telefono delle persone interessate",
-          "notify_entities": "Altre notifiche"
+          "notify_entities": "Altre notifiche",
+          "message_language": "Lingua di notifiche e annunci"
         },
         "data_description": {
           "parents": "Solo loro possono dare e togliere stelline. Ogni genitore deve avere un utente Home Assistant collegato alla persona.",
           "notify_persons": "Usa l'app Companion sui dispositivi tracciati di ogni persona.",
-          "notify_entities": "Entità che ricevono tutti i promemoria e gli avvisi."
+          "notify_entities": "Entità che ricevono tutti i promemoria e gli avvisi.",
+          "message_language": "Automatica usa la lingua di sistema di Home Assistant, che può essere diversa da quella del tuo profilo."
         }
       },
       "pin": {
@@ -196,6 +200,13 @@
       "options": {
         "each_time": "Ogni volta",
         "weeks": "Dopo un certo numero di settimane"
+      }
+    },
+    "message_language": {
+      "options": {
+        "auto": "Automatica",
+        "en": "English",
+        "it": "Italiano"
       }
     }
   },

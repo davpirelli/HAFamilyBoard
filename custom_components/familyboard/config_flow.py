@@ -24,6 +24,7 @@ from .const import (
     CONF_ANNOUNCE_EVENTS,
     CONF_ANNOUNCE_TIME,
     CONF_MAX_STARS,
+    CONF_MESSAGE_LANGUAGE,
     CONF_NOTIFY_ENTITIES,
     CONF_NOTIFY_PERSONS,
     CONF_PARENTS,
@@ -41,6 +42,7 @@ from .const import (
     CONF_WEEKDAYS,
     DEFAULT_MAX_STARS,
     DOMAIN,
+    LANGUAGE_AUTO,
     MAX_TEAMS,
     ROTATION_EACH_TIME,
     ROTATION_WEEKS,
@@ -64,6 +66,13 @@ def _number(minimum: int, maximum: int) -> selector.NumberSelector:
 GENERAL_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_PARENTS): PERSONS,
+        vol.Required(CONF_MESSAGE_LANGUAGE, default=LANGUAGE_AUTO): selector.SelectSelector(
+            selector.SelectSelectorConfig(
+                options=[LANGUAGE_AUTO, "en", "it"],
+                mode=selector.SelectSelectorMode.DROPDOWN,
+                translation_key=CONF_MESSAGE_LANGUAGE,
+            )
+        ),
         vol.Required(CONF_NOTIFY_PERSONS, default=True): selector.BooleanSelector(),
         vol.Optional(CONF_NOTIFY_ENTITIES): selector.EntitySelector(
             selector.EntitySelectorConfig(domain="notify", multiple=True)

@@ -16,6 +16,8 @@ SUBENTRY_CHILD = "child"
 
 # Opzioni generali
 CONF_PARENTS = "parents"
+CONF_MESSAGE_LANGUAGE = "message_language"
+LANGUAGE_AUTO = "auto"
 CONF_NOTIFY_PERSONS = "notify_persons"
 CONF_NOTIFY_ENTITIES = "notify_entities"
 

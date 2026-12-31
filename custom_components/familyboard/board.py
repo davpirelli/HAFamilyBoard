@@ -15,6 +15,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_MAX_STARS,
+    CONF_MESSAGE_LANGUAGE,
     CONF_PARENTS,
     CONF_PERSON,
     CONF_PIN,
@@ -36,6 +37,7 @@ from .const import (
     EVENT_TURN_SWAPPED,
     KEEP_DAYS,
     KEEP_HISTORY,
+    LANGUAGE_AUTO,
     PIN_LOCK_SECONDS,
     PIN_MAX_ATTEMPTS,
     SIGNAL_EVENT,
@@ -147,6 +149,14 @@ class Board:
         async_dispatcher_send(self.hass, SIGNAL_EVENT, event_type, data)
 
     # --- Persone -----------------------------------------------------------
+
+    @property
+    def language(self) -> str:
+        """Lingua di notifiche e annunci: quella scelta, altrimenti quella di sistema."""
+        chosen = self.entry.options.get(CONF_MESSAGE_LANGUAGE, LANGUAGE_AUTO)
+        if chosen != LANGUAGE_AUTO:
+            return chosen
+        return (self.hass.config.language or "en").split("-")[0]
 
     @property
     def today(self) -> date:

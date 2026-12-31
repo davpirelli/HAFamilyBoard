@@ -125,10 +125,13 @@ Reminders go to the people on duty and reward alerts to the parents, through the
 devices tracked by each person. Reminders include a **Done** button. You can also add `notify`
 entities that receive everything.
 
+Messages use the Home Assistant system language. To change it only here, go to **Configure > Parents
+and notifications** (English or Italian).
+
 ## Voice announcements
 
 In **Configure > Voice announcements** choose the speakers or Assist satellites. Speakers also need a
-text-to-speech voice. You can have today's chores read at a set time, and reminders and rewards read
+text-to-speech voice, which is asked to speak the language of the messages when it supports it. You can have today's chores read at a set time, and reminders and rewards read
 aloud too.
 
 ## Development

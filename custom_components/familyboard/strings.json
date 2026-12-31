@@ -6,12 +6,14 @@
         "data": {
           "parents": "Parents",
           "notify_persons": "Notify the phones of the people involved",
-          "notify_entities": "Additional notifications"
+          "notify_entities": "Additional notifications",
+          "message_language": "Language of notifications and announcements"
         },
         "data_description": {
           "parents": "Only they can give and take stars. Each parent needs a Home Assistant user linked to their person.",
           "notify_persons": "Uses the Companion app on each person's tracked devices.",
-          "notify_entities": "Entities that receive every reminder and alert."
+          "notify_entities": "Entities that receive every reminder and alert.",
+          "message_language": "Automatic uses the Home Assistant system language, which can differ from the one in your profile."
         }
       }
     },
@@ -38,12 +40,14 @@
         "data": {
           "parents": "Parents",
           "notify_persons": "Notify the phones of the people involved",
-          "notify_entities": "Additional notifications"
+          "notify_entities": "Additional notifications",
+          "message_language": "Language of notifications and announcements"
         },
         "data_description": {
           "parents": "Only they can give and take stars. Each parent needs a Home Assistant user linked to their person.",
           "notify_persons": "Uses the Companion app on each person's tracked devices.",
-          "notify_entities": "Entities that receive every reminder and alert."
+          "notify_entities": "Entities that receive every reminder and alert.",
+          "message_language": "Automatic uses the Home Assistant system language, which can differ from the one in your profile."
         }
       },
       "pin": {
@@ -196,6 +200,13 @@
       "options": {
         "each_time": "Every time",
         "weeks": "After a number of weeks"
+      }
+    },
+    "message_language": {
+      "options": {
+        "auto": "Automatic",
+        "en": "English",
+        "it": "Italiano"
       }
     }
   },

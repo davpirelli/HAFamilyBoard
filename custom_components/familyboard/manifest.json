@@ -1,7 +1,7 @@
 {
   "domain": "familyboard",
   "name": "FamilyBoard",
-  "after_dependencies": ["lovelace", "mobile_app", "notify", "person"],
+  "after_dependencies": ["lovelace", "mobile_app", "notify", "person", "tts"],
   "codeowners": ["@davpirelli"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "websocket_api"],
@@ -11,5 +11,5 @@
   "issue_tracker": "https://github.com/davpirelli/HAFamilyBoard/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.2.2"
+  "version": "0.2.3"
 }

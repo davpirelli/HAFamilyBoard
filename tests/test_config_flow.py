@@ -31,7 +31,11 @@ async def test_user_flow(hass, family):
         flow["flow_id"], {"parents": [PAPA], "notify_persons": False}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["options"] == {"parents": [PAPA], "notify_persons": False}
+    assert result["options"] == {
+        "parents": [PAPA],
+        "message_language": "auto",
+        "notify_persons": False,
+    }
 
 
 async def test_options(hass, setup_board):

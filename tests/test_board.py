@@ -4,6 +4,8 @@ from __future__ import annotations
 import asyncio
 from datetime import UTC, date, datetime
 import time
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 from pytest_homeassistant_custom_component.common import (
@@ -323,6 +325,28 @@ async def test_announcements(hass, setup_board, freezer):
     )
     await call(hass, "announce", {"message": "A tavola"})
     assert tts[2].data["message"] == "A tavola"
+
+
+async def test_message_language(hass, setup_board):
+    """La lingua scelta vale per il testo e per la voce, anche con il sistema in inglese."""
+    hass.config.language = "en"
+    hass.config.country = "IT"
+    hass.config.components.add("tts")
+    tts = async_mock_service(hass, "tts", "speak")
+    await setup_board(
+        speakers=["media_player.cucina"], tts_engine="tts.voce", message_language="it"
+    )
+    voice = SimpleNamespace(default_language="en-US", supported_languages=["en-US", "it-IT"])
+    with patch("homeassistant.components.tts.get_engine_instance", return_value=voice):
+        await call(hass, "announce", {})
+        assert tts[0].data["message"] == "Compiti di oggi. Lavare i piatti: Papa e Emma."
+        assert tts[0].data["language"] == "it-IT"
+        # Voce già italiana, o senza italiano: si lascia quella predefinita
+        voice.default_language = "it_CH"
+        await call(hass, "announce", {})
+        voice.default_language, voice.supported_languages = "en-US", ["en-US"]
+        await call(hass, "announce", {})
+    assert all("language" not in c.data for c in tts[1:])
 
 
 async def test_announce_needs_speakers(hass, setup_board):
