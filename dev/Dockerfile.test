@@ -2,9 +2,10 @@
 # Build: docker build -f dev/Dockerfile.test -t familyboard-tests dev
 # Run:   docker run --rm -v "$PWD":/app familyboard-tests
 FROM python:3.14-slim
-RUN pip install --no-cache-dir --root-user-action=ignore pytest-homeassistant-custom-component \
-    # Stessa versione di habluetooth richiesta da Home Assistant, altrimenti i test non partono
-    && python -c "import json, pathlib, homeassistant as h; print('\n'.join(json.loads((pathlib.Path(h.__path__[0]) / 'components/bluetooth/manifest.json').read_text())['requirements']))" > /tmp/bluetooth.txt \
-    && pip install --no-cache-dir --root-user-action=ignore -r /tmp/bluetooth.txt
+ENV PIP_NO_CACHE_DIR=1 PIP_ROOT_USER_ACTION=ignore
+RUN pip install pytest-homeassistant-custom-component
+# Librerie nelle versioni richieste da Home Assistant: bluetooth serve ai test, tts e ffmpeg agli annunci
+RUN python -c "import json, pathlib, homeassistant as h; [print(r) for c in ('bluetooth', 'tts', 'ffmpeg') for r in json.loads((pathlib.Path(h.__path__[0]) / 'components' / c / 'manifest.json').read_text())['requirements']]" > /tmp/requirements.txt \
+    && pip install -r /tmp/requirements.txt
 WORKDIR /app
 CMD ["python", "-m", "pytest", "-q", "tests"]
